@@ -1,0 +1,424 @@
+dialog.wide {
+  width: min(96vw, 1020px);
+  max-width: 96vw;
+  max-height: 92dvh;
+}
+.wide > div > .bar {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 5;
+}
+.explorer {
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  gap: 24px;
+}
+.explorer aside {
+  max-height: 68vh;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  padding-right: 12px;
+}
+.explorer aside button {
+  width: 100%;
+  justify-content: space-between;
+  white-space: normal;
+  text-align: left;
+  padding: 10px 9px;
+  line-height: 1.4;
+}
+.enabled,
+button.enabled:hover {
+  background: color-mix(in srgb, var(--mint) 13%, var(--surface));
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.catalog {
+  min-width: 0;
+  max-height: 68vh;
+  overflow: auto;
+  padding-right: 8px;
+}
+.catalog input {
+  margin-top: 14px;
+}
+.catalog progress {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--mint);
+  margin: 10px auto;
+}
+.tabs {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.catalog .tabs {
+  padding: 0;
+  gap: 11px;
+  margin-top: 7px;
+}
+.catalog .tabs button {
+  font-size: 13px;
+}
+.filters,
+.statrow,
+.cardline,
+.zoom,
+.blocks,
+.rowData {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.statrow,
+.filters {
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.statrow {
+  justify-content: space-between;
+}
+.statrow button {
+  white-space: normal;
+  text-align: left;
+}
+.filters select {
+  max-width: 100%;
+}
+.cardline {
+  border-bottom: 1px solid var(--line);
+}
+.cardline button.lesson {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+}
+.cardline .badge {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+.cardline small {
+  font-weight: 400;
+  line-height: 1.6;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+  gap: 5px;
+}
+.days button {
+  border: 1px solid var(--line);
+  padding: 7px;
+}
+.quiz,
+.growth {
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  padding: 18px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.growth svg {
+  width: 100%;
+  height: 165px;
+}
+.growth input {
+  margin: 20px 0 0;
+}
+.growth span {
+  font: 13px var(--mono);
+}
+.wide pre,
+article pre {
+  padding: 14px;
+  overflow: auto;
+}
+.player > .bar {
+  min-height: 61px;
+  height: auto;
+  flex-wrap: wrap;
+  padding-block: 8px;
+}
+.methods {
+  overflow: auto;
+  max-width: 100%;
+  scrollbar-width: thin;
+}
+.methods button:disabled {
+  width: auto !important;
+  padding: 0 9px !important;
+}
+.code pre {
+  max-height: 440px;
+  min-height: 260px;
+}
+.lab {
+  padding: 22px 4%;
+  gap: 16px;
+  overflow: hidden;
+  min-height: 315px;
+}
+.lab code {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  max-height: 100px;
+  overflow: auto;
+}
+.blocks,
+.rowData {
+  max-width: 100%;
+  justify-content: center;
+  font-family: var(--mono);
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.blocks > div {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+}
+.blocks > div > i {
+  width: 80%;
+  background: currentColor;
+  opacity: 0.6;
+  border-radius: 4px 4px 0 0;
+}
+.blocks {
+  align-items: flex-end;
+  margin: 12px 0;
+}
+.blocks b,
+.rowData b,
+.matrix b {
+  display: grid;
+  place-items: center;
+  min-width: clamp(27px, 7cqw, 55px);
+  font-size: clamp(13px, 2.7cqw, 20px);
+  padding: 8px 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sub);
+  transition: background 0.24s;
+}
+.blocks :is(.blue, .purple) b,
+.matrix .blue,
+.blocks b.blue {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 14%, var(--canvas));
+}
+.blocks small,
+.rowData small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.rowData b {
+  font-size: 14px;
+  min-width: 32px;
+  padding: 6px;
+}
+.rowData {
+  align-items: center;
+}
+.matrix,
+.gridEdit {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.gridEdit {
+  margin: 12px 0;
+}
+.gridEdit input {
+  margin: 0;
+  min-width: 0;
+}
+.gridEdit .outline {
+  padding: 4px;
+}
+.pan {
+  width: 100%;
+  max-height: 285px;
+  overflow: auto;
+}
+.network {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  min-width: 300px;
+  font-family: var(--mono);
+}
+.zoom {
+  align-self: flex-end;
+  font-size: 12px;
+  color: var(--muted);
+}
+.zoom button {
+  height: 24px;
+  width: 24px;
+  background: var(--sub);
+}
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 289px), 1fr));
+  gap: 12px;
+}
+.comparison .panel {
+  padding: 12px;
+}
+.comparison h3 {
+  margin: 3px 0 12px;
+}
+.comparison .board {
+  min-height: 226px;
+  padding-inline: 3%;
+  overflow: auto;
+}
+.comparison .array {
+  height: 34px;
+}
+.comparison .cell > div {
+  font-size: 12px;
+  border-radius: 5px;
+}
+.comparison .formula {
+  gap: 5px;
+  font-size: 12px;
+  padding: 7px;
+}
+.comparison .formula b {
+  font-size: 13px;
+}
+.comparison .pointer span {
+  font-size: 10px;
+  padding: 3px;
+}
+.comparison .pointer svg {
+  height: 16px;
+}
+.comparison .slot small {
+  font-size: 10px;
+}
+.comparison input {
+  margin: 16px 0;
+}
+button:focus-visible,
+summary:focus-visible {
+  outline-offset: -2px;
+}
+@media (max-width: 760px) {
+  .wide section {
+    padding: 12px;
+  }
+  .explorer {
+    display: block;
+  }
+  .explorer aside {
+    display: flex;
+    border: 0;
+    gap: 5px;
+    padding: 0;
+  }
+  .explorer aside button {
+    white-space: nowrap;
+    width: auto;
+  }
+  .explorer aside small {
+    margin-left: 5px;
+  }
+  .catalog {
+    max-height: none;
+    padding: 0;
+  }
+  .catalog .tabs {
+    gap: 12px;
+  }
+  .cardline button.lesson {
+    gap: 6px;
+  }
+  .cardline .badge {
+    display: none;
+  }
+  .cardline small {
+    font-size: 11px;
+  }
+  .filters {
+    gap: 7px;
+  }
+  .filters select {
+    font-size: 12px;
+  }
+  .lab .blocks {
+    gap: 3px;
+  }
+  .transport {
+    gap: 3px;
+  }
+  .methods button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .player > .bar {
+    gap: 3px;
+  }
+  .player > .bar .methods {
+    flex-basis: 100%;
+  }
+  .player > .bar .methods button {
+    flex-grow: 1;
+  }
+  .lab {
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blocks b,
+  .matrix b {
+    transition: none;
+  }
+}
+.methods button:disabled {
+  min-width: max-content;
+}
+@media (min-width: 761px) {
+  .methods {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: calc(100% - 168px);
+  }
+}
+@media (max-width: 520px) {
+  .bar button[title]:not(.outline) {
+    width: 28px;
+  }
+  .transport select {
+    max-width: 65px;
+  }
+  .transport button[title]:not(.outline) {
+    width: 25px;
+  }
+  .transport .primary {
+    min-width: 74px;
+  }
+  .wide .catalog .cardline .lesson {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .cardline .lesson span {
+    min-width: 0;
+  }
+  .statrow {
+    gap: 8px;
+  }
+  .rowData b {
+    font-size: 12px;
+    min-width: 24px;
+  }
+  .gridEdit .outline {
+    font-size: 12px;
+  }
+  .catalog .filters select {
+    max-width: 145px;
+  }
+}

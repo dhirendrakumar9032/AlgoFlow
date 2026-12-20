@@ -1,0 +1,476 @@
+[
+  {
+    "name": "Algorithm Fundamentals",
+    "topics": [
+      "Time complexity",
+      "Space complexity",
+      "Big O, Big Omega and Big Theta",
+      "Best, average and worst cases",
+      "Amortized analysis",
+      "Recurrence relations",
+      "Recursion stack",
+      "Iterative vs recursive solutions",
+      "Logarithmic growth",
+      "Complexity comparison",
+      "In-place vs auxiliary-space algorithms",
+      "Loop invariants and correctness"
+    ]
+  },
+  {
+    "name": "Arrays",
+    "topics": [
+      "Traversal",
+      "Insertion",
+      "Deletion",
+      "Searching",
+      "Reversal",
+      "Rotation",
+      "Two pointers",
+      "Sliding window",
+      "Prefix sum",
+      "Suffix sum",
+      "Difference array",
+      "Kadane's algorithm",
+      "Dutch National Flag algorithm",
+      "Moore's Voting algorithm",
+      "Cyclic sort",
+      "Subarrays and subsequences",
+      "Merge intervals",
+      "Matrix operations",
+      "Second Largest Element",
+      "Two Sum",
+      "Three Sum",
+      "Four Sum",
+      "Move Zeroes",
+      "Maximum Subarray",
+      "Product of Array Except Self",
+      "Best Time to Buy and Sell Stock",
+      "Trapping Rain Water",
+      "Container With Most Water",
+      "Missing Number",
+      "Find Duplicate Number",
+      "Next Permutation",
+      "Longest Consecutive Sequence",
+      "Maximum Product Subarray",
+      "Majority Element",
+      "Rotate Array"
+    ]
+  },
+  {
+    "name": "Strings",
+    "topics": [
+      "Character traversal",
+      "Frequency counting",
+      "Palindrome detection",
+      "Anagram detection",
+      "Substring and subsequence",
+      "String matching",
+      "KMP algorithm",
+      "Rabin–Karp",
+      "Z algorithm",
+      "Manacher's algorithm",
+      "Rolling hash",
+      "String compression",
+      "Valid Palindrome",
+      "Valid Anagram",
+      "Group Anagrams",
+      "Longest Common Prefix",
+      "Longest Substring Without Repeating Characters",
+      "Longest Palindromic Substring",
+      "Minimum Window Substring",
+      "String to Integer",
+      "Decode String",
+      "Partition Labels",
+      "Permutation in String",
+      "Distinct substring by restarting a set"
+    ]
+  },
+  {
+    "name": "Hashing",
+    "topics": [
+      "Hash tables",
+      "Hash maps",
+      "Hash sets",
+      "Hash functions",
+      "Collision handling",
+      "Separate chaining",
+      "Open addressing",
+      "Linear probing",
+      "Quadratic probing",
+      "Load factor",
+      "Rehashing",
+      "Frequency maps",
+      "Two Sum by complement lookup"
+    ]
+  },
+  {
+    "name": "Two Pointers",
+    "topics": [
+      "Opposite-direction pointers",
+      "Same-direction pointers",
+      "Read and write pointers",
+      "Fast and slow pointers",
+      "Partitioning",
+      "Multiple pointers",
+      "Sorted array searching"
+    ]
+  },
+  {
+    "name": "Sliding Window",
+    "topics": [
+      "Fixed-size window",
+      "Variable-size window",
+      "Expanding and shrinking windows",
+      "Frequency map windows",
+      "Monotonic deque windows",
+      "Maximum and minimum window problems"
+    ]
+  },
+  {
+    "name": "Searching",
+    "topics": [
+      "Linear search",
+      "Binary search",
+      "Lower bound",
+      "Upper bound",
+      "First and last occurrence",
+      "Search in rotated sorted arrays",
+      "Binary search on answers",
+      "Peak element",
+      "Exponential search",
+      "Ternary search",
+      "Matrix searching"
+    ]
+  },
+  {
+    "name": "Sorting",
+    "topics": [
+      "Bubble sort",
+      "Selection sort",
+      "Insertion sort",
+      "Merge sort",
+      "Quick sort",
+      "Heap sort",
+      "Counting sort",
+      "Radix sort",
+      "Bucket sort",
+      "Shell sort",
+      "Quickselect"
+    ]
+  },
+  {
+    "name": "Linked Lists",
+    "topics": [
+      "Singly linked list",
+      "Doubly linked list",
+      "Circular linked list",
+      "Insertion and deletion",
+      "Recursive reversal",
+      "Cycle detection",
+      "Floyd's algorithm",
+      "Finding the middle node",
+      "Intersection detection",
+      "Merge sorted lists",
+      "Merge sort on linked lists",
+      "Reverse nodes in groups",
+      "Clone list with random pointers",
+      "LRU cache",
+      "List traversal",
+      "Insert and remove a list node"
+    ]
+  },
+  {
+    "name": "Stack",
+    "topics": [
+      "Push, pop and peek",
+      "Array-based stack",
+      "Linked-list-based stack",
+      "Monotonic increasing stack",
+      "Monotonic decreasing stack",
+      "Expression evaluation",
+      "Infix, prefix and postfix conversion",
+      "Next greater element",
+      "Previous smaller element",
+      "Valid parentheses",
+      "Min stack",
+      "Daily temperatures",
+      "Largest rectangle in histogram"
+    ]
+  },
+  {
+    "name": "Queue and Deque",
+    "topics": [
+      "Enqueue and dequeue",
+      "Circular queue",
+      "Double-ended queue",
+      "Priority queue",
+      "Monotonic queue",
+      "Queue using stacks",
+      "Stack using queues",
+      "Sliding window maximum",
+      "First non-repeating character in a stream"
+    ]
+  },
+  {
+    "name": "Recursion",
+    "topics": [
+      "Base case",
+      "Recursive case",
+      "Call stack",
+      "Stack unwinding",
+      "Recursion tree",
+      "Tail recursion",
+      "Multiple recursive calls",
+      "Factorial",
+      "Fibonacci",
+      "Recursive binary search",
+      "Tower of Hanoi",
+      "Divide and conquer"
+    ]
+  },
+  {
+    "name": "Backtracking",
+    "topics": [
+      "Choose, explore and unchoose",
+      "Decision trees",
+      "State restoration",
+      "Pruning",
+      "Subsets",
+      "Permutations",
+      "Combinations",
+      "Combination Sum",
+      "N-Queens",
+      "Sudoku Solver",
+      "Rat in a Maze",
+      "Word Search",
+      "Palindrome Partitioning",
+      "Generate Parentheses"
+    ]
+  },
+  {
+    "name": "Trees",
+    "topics": [
+      "Binary trees",
+      "Complete binary trees",
+      "Full binary trees",
+      "Balanced trees",
+      "Preorder traversal",
+      "Inorder traversal",
+      "Postorder traversal",
+      "Level-order traversal",
+      "Iterative traversals",
+      "Recursive traversals",
+      "Morris traversal",
+      "Height and depth",
+      "Diameter",
+      "Lowest common ancestor",
+      "Tree views",
+      "Boundary traversal",
+      "Zigzag traversal",
+      "Maximum path sum",
+      "Serialization and deserialization",
+      "Tree construction",
+      "Tree inversion"
+    ]
+  },
+  {
+    "name": "Binary Search Trees",
+    "topics": [
+      "Inorder predecessor",
+      "Inorder successor",
+      "Kth smallest element",
+      "Validate BST",
+      "BST construction",
+      "Balanced BST",
+      "AVL tree rotations",
+      "Red-black tree fundamentals",
+      "BST insertion",
+      "BST lookup",
+      "BST deletion"
+    ]
+  },
+  {
+    "name": "Heap and Priority Queue",
+    "topics": [
+      "Min heap",
+      "Max heap",
+      "Heapify",
+      "Heap construction",
+      "Top K elements",
+      "Kth largest element",
+      "Merge K sorted lists",
+      "Median from data stream",
+      "Two heaps pattern",
+      "Task scheduling"
+    ]
+  },
+  {
+    "name": "Graphs",
+    "topics": [
+      "Directed graphs",
+      "Undirected graphs",
+      "Weighted graphs",
+      "Unweighted graphs",
+      "Adjacency matrix",
+      "Adjacency list",
+      "Edge list",
+      "Breadth First Search",
+      "Depth First Search",
+      "Multi-source BFS",
+      "Connected components",
+      "Flood fill",
+      "Number of Islands",
+      "Bipartite graph",
+      "Topological sorting",
+      "Kahn's algorithm",
+      "Dijkstra's algorithm",
+      "Bellman–Ford algorithm",
+      "Floyd–Warshall algorithm",
+      "A* search",
+      "Prim's algorithm",
+      "Kruskal's algorithm",
+      "Union Find",
+      "Path compression",
+      "Union by rank",
+      "Strongly connected components",
+      "Kosaraju's algorithm",
+      "Tarjan's algorithm",
+      "Bridges",
+      "Articulation points",
+      "Eulerian paths",
+      "Maximum flow fundamentals"
+    ]
+  },
+  {
+    "name": "Greedy Algorithms",
+    "topics": [
+      "Activity selection",
+      "Fractional knapsack",
+      "Interval scheduling",
+      "Job sequencing",
+      "Huffman coding",
+      "Jump Game",
+      "Gas Station",
+      "Minimum platforms",
+      "Candy distribution",
+      "Meeting rooms",
+      "Minimum number of arrows"
+    ]
+  },
+  {
+    "name": "Dynamic Programming",
+    "topics": [
+      "Overlapping subproblems",
+      "Optimal substructure",
+      "State definition",
+      "State transition",
+      "Memoization",
+      "Tabulation",
+      "Space optimization",
+      "One-dimensional DP",
+      "Two-dimensional DP",
+      "Grid DP",
+      "Knapsack DP",
+      "Subsequence DP",
+      "String DP",
+      "Interval DP",
+      "Tree DP",
+      "Bitmask DP",
+      "Digit DP",
+      "DP on stocks",
+      "Climbing Stairs",
+      "House Robber",
+      "Coin Change",
+      "0/1 Knapsack",
+      "Unbounded Knapsack",
+      "Longest Common Subsequence",
+      "Longest Increasing Subsequence",
+      "Edit Distance",
+      "Unique Paths",
+      "Minimum Path Sum",
+      "Partition Equal Subset Sum",
+      "Rod Cutting",
+      "Matrix Chain Multiplication",
+      "Burst Balloons",
+      "Word Break",
+      "Decode Ways",
+      "Best Time to Buy and Sell Stock variations"
+    ]
+  },
+  {
+    "name": "Trie",
+    "topics": [
+      "Trie construction",
+      "Prefix matching",
+      "Autocomplete",
+      "Word dictionary",
+      "Word Search II",
+      "Binary trie",
+      "Maximum XOR",
+      "Insert a word",
+      "Search a complete word",
+      "Delete a word"
+    ]
+  },
+  {
+    "name": "Bit Manipulation",
+    "topics": [
+      "Binary representation",
+      "AND, OR, XOR and NOT",
+      "Left and right shifts",
+      "Set, clear and toggle bits",
+      "Count set bits",
+      "Power of two",
+      "Brian Kernighan's algorithm",
+      "Single Number",
+      "Bitmasking",
+      "Subset generation"
+    ]
+  },
+  {
+    "name": "Mathematics and Number Theory",
+    "topics": [
+      "Prime numbers",
+      "Sieve of Eratosthenes",
+      "GCD and LCM",
+      "Euclidean algorithm",
+      "Fast exponentiation",
+      "Modular arithmetic fundamentals",
+      "Factorization fundamentals",
+      "Combinations and permutations",
+      "Pascal's triangle"
+    ]
+  },
+  {
+    "name": "Advanced Data Structures",
+    "topics": [
+      "Segment tree",
+      "Lazy propagation",
+      "Fenwick tree",
+      "Sparse table",
+      "Disjoint Set Union",
+      "Ordered sets",
+      "Multiset",
+      "LFU cache",
+      "Skip list",
+      "B-tree fundamentals",
+      "Bloom filter fundamentals",
+      "Union by size"
+    ]
+  },
+  {
+    "name": "Matrix and Grid Problems",
+    "topics": [
+      "Matrix traversal",
+      "Spiral traversal",
+      "Matrix rotation",
+      "Transpose",
+      "Set Matrix Zeroes",
+      "Search a 2D Matrix",
+      "Rotting Oranges",
+      "Surrounded Regions",
+      "Shortest Path in Binary Matrix",
+      "Grid breadth-first traversal"
+    ]
+  }
+]
