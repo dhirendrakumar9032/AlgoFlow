@@ -1,7 +1,7 @@
 import { additions, labTrace } from "./catalog";
 import { structures, structureTrace } from "./structures";
 export type Frame = {
- stage?:string;
+  stage?: string;
   a: number[];
   active?: number[];
   rows?: Record<string, (string | number)[]>;

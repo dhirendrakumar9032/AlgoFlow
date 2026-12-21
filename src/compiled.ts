@@ -135,7 +135,7 @@ export function unique(a:number[], t:number, observe:Observe){
   for(let i=0;i<a.length;i++){
     const previous=last.get(a[i])??-1;
     left=Math.max(left,previous+1);
-    observe(6,"Exclude a repeated letter","The last copy was at "+previous+". Never move left backward or an older duplicate could reappear.",{left,i,previous},[left,i],{window:a.slice(left,i+1).map(v=>String.fromCharCode(v))},1);
+    observe(6,"Exclude a repeated letter","The last copy was at "+previous+". Never move left backward or an older duplicate could reappear.",{left,i,previous,best},[left,i],{window:a.slice(left,i+1).map(v=>String.fromCharCode(v))},1);
     last.set(a[i],i);
     best=Math.max(best,i-left+1);
     observe(8,"Measure the window","Every letter here is distinct. Compare the current length with the longest seen so far.",{left,i,best},[left,i],{window:a.slice(left,i+1).map(v=>String.fromCharCode(v))},1);
@@ -148,7 +148,7 @@ export function buckets(a:number[], t:number, observe:Observe){
     const index=((a[i]%4)+4)%4;
     observe(4,"Compute a bucket","Normalize the remainder to 0–3, including for negative keys. Equal remainders can belong to different keys.",{key:a[i],index},[i],Object.fromEntries(table.entries()));
     table[index].push(a[i]);
-    observe(5,table[index].length>1?"Chain a collision":"Insert key","Keep every value in its bucket. A lookup checks only the matching chain.",{index,load:(i+1)/4},[i],Object.fromEntries(table.entries()));
+    observe(5,table[index].length>1?"Chain a collision":"Insert key","Keep every value in its bucket. A lookup checks only the matching chain.",{key:a[i],index,load:(i+1)/4},[i],Object.fromEntries(table.entries()));
   }
   return table;
 }
@@ -444,7 +444,7 @@ export function dijkstra(a:number[], t:number, observe:Observe){
       observe(15,"Try edge "+u+" → "+v,"The route through "+u+" costs "+via+". Keep it only when cheaper than the current route.",{u,v,weight,via},[u,v],{dist},1);
       if(via<dist[v]){
         dist[v]=via;
-        observe(17,"Lower the estimate","The new path is cheaper. Its cost remains tentative until this vertex is settled.",{u,v,via},[u,v],{dist});
+        observe(17,"Lower the estimate","The new path is cheaper. Its cost remains tentative until this vertex is settled.",{u,v,weight,via},[u,v],{dist});
       }
     }
   }

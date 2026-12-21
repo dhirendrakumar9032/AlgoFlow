@@ -1,33 +1,35 @@
 import { defaults, sorted } from "./lessons";
-export const trade=(id:string)=>id==="stock"||id==="stockScan"
+export const trade = (id: string) => id === "stock" || id === "stockScan";
 export const word = (id: string) =>
   ["distinctScan", "unique", "palindrome", "trie"].includes(id);
-export const label = (id: string) =>
-  trade(id)?"1–10 daily prices, whole rupees from 0 to 99":id === "dijkstra"
-    ? "Weights 0–99 · row points to column · zero means no edge"
-    : id === "intervals"
-      ? "1–5 endpoint pairs"
-      : word(id)
-        ? id === "trie"
-          ? "Two or more lowercase words separated by spaces, up to 14 characters"
-          : "2–10 lowercase letters"
-        : id === "graph"
-          ? "Directed edges · row points to column"
-          : id === "matrix"
-            ? "3 × 3 grid"
-            : id === "bits"
-              ? "One byte (0–255)"
-              : id === "gcd"
-                ? "Two integers (−99 to 99)"
-                : id === "subsets"
-                  ? "2–5 integers"
-                  : id === "union"
-                    ? "1–5 pairs of vertices (0–5)"
-                    : id === "jump"
-                      ? "2–10 nonnegative jump lengths (0–99)"
-                      : sorted(id)
-                        ? "Sorted array · 2–10 integers (−99 to 99)"
-                        : "Array · 2–10 integers (−99 to 99)";
+const inputLabels: Record<string, string> = {
+  dijkstra: "Weights 0–99 · row points to column · zero means no edge",
+  intervals: "1–5 endpoint pairs",
+  trie: "Two or more lowercase words separated by spaces, up to 14 characters",
+  graph: "Directed edges · row points to column",
+  matrix: "3 × 3 grid",
+  bits: "One byte (0–255)",
+  gcd: "Two integers (−99 to 99)",
+  subsets: "2–5 integers",
+  union: "1–5 pairs of vertices (0–5)",
+  jump: "2–10 nonnegative jump lengths (0–99)",
+};
+
+export function label(id: string) {
+  if (trade(id)) return "1–10 daily prices, whole rupees from 0 to 99";
+  if (Object.hasOwn(inputLabels, id)) return inputLabels[id];
+  if (word(id)) return "2–10 lowercase letters";
+  return sorted(id)
+    ? "Sorted array · 2–10 integers (−99 to 99)"
+    : "Array · 2–10 integers (−99 to 99)";
+}
+
+export function isNonDecreasing(values: readonly number[]) {
+  return values.every(
+    (value, index) => index === 0 || value >= values[index - 1],
+  );
+}
+
 export const showInput = (id: string, a: number[]) =>
   word(id) ? String.fromCharCode(...a) : a.join(", ");
 export function parseInput(id: string, raw: string) {
@@ -41,7 +43,8 @@ export function parseInput(id: string, raw: string) {
       : null;
   if (!/^-?\d+(?:(?:\s*,\s*|\s+)-?\d+)*$/.test(raw)) return null;
   const a = raw.split(/[,\s]+/).map(Number);
-  if(trade(id))return a.length<=10&&a.every(v=>v>=0&&v<=99)?a:null
+  if (trade(id))
+    return a.length <= 10 && a.every((v) => v >= 0 && v <= 99) ? a : null;
   if (id === "bits")
     return a.length === 1 && a[0] >= 0 && a[0] <= 255 ? a : null;
   if (id === "dijkstra")
@@ -57,7 +60,7 @@ export function parseInput(id: string, raw: string) {
     (id === "gcd" && a.length !== 2) ||
     (id === "jump" && a.some((x) => x < 0)) ||
     (id === "union" && (a.length % 2 || a.some((x) => x < 0 || x > 5))) ||
-    (sorted(id) && a.some((x, i) => i && x < a[i - 1]))
+    (sorted(id) && !isNonDecreasing(a))
   )
     return null;
   return a;
@@ -65,7 +68,7 @@ export function parseInput(id: string, raw: string) {
 export function sample(id: string, edge = false) {
   const a = defaults(id),
     rand = (n: number) => Math.floor(Math.random() * n);
-  if(trade(id))return edge?[7,6,4,3,1]:a.map(()=>rand(25))
+  if (trade(id)) return edge ? [7, 6, 4, 3, 1] : a.map(() => rand(25));
   if (edge) {
     if (word(id)) return parseInput(id, id === "trie" ? "a a" : "aaaa")!;
     if (

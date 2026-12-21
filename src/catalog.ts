@@ -510,11 +510,22 @@ export function labTrace(id: string, input: number[], t: number) {
   const result = programs[id as keyof typeof programs](
     a,
     t,
-    (line, title, why, vars, active, rows = {}, checks = 0, moves = 0, stage) => {
+    (
+      line,
+      title,
+      why,
+      vars,
+      active,
+      rows = {},
+      checks = 0,
+      moves = 0,
+      stage,
+    ) => {
       comparisons += checks;
       swaps += moves;
       steps.push({
-        line,stage,
+        line,
+        stage,
         title,
         why,
         vars: { ...vars },

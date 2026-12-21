@@ -15,4 +15,4 @@ const html = fs
       asset(".js").replace(/<\/script/gi, "<\\/script") +
       "</script></body>",
   );
-fs.writeFileSync("AlgoFlow-Explorer.html", html);
+fs.writeFileSync("AlgoFlow-Teaching.html", html);

@@ -1,10 +1,13 @@
+import { teach } from "./teaching";
+import { TeachingCanvas } from "./TeachingCanvas";
+import { problems, Worked } from "./problems";
+import { ProblemReader } from "./ProblemReader";
 import { registry, related, sorts, sums, approaches } from "./registry";
 import { additions, meta } from "./catalog";
 import { record } from "./activity";
 import { GridInput, Lab, Growth } from "./Lab";
-import { sample, label, parseInput, showInput, word } from "./input";
-import { Counterexample } from "./Compare";
-import { Eye, EyeOff, SkipForward, Columns2, CodeXml } from "lucide-react";
+import { sample, label, parseInput, showInput, isNonDecreasing } from "./input";
+import { Counterexample } from "./Counterexample";
 import { structures } from "./structures";
 import { StructureBoard } from "./StructureBoard";
 import React, { useEffect, useState, useMemo, useRef } from "react";
@@ -13,6 +16,11 @@ import { HashRouter, useNavigate, useLocation } from "react-router-dom";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
+  Eye,
+  EyeOff,
+  SkipForward,
+  Columns2,
+  CodeXml,
   Layers,
   ArrowLeftRight,
   BookOpen,
@@ -45,13 +53,15 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { trace } from "./engine";
-import { lessons, defaults, needsTarget, sorted, example } from "./lessons";
+import { lessons, defaults, needsTarget, sorted } from "./lessons";
 import { Board, Code } from "./Board";
 import { Practice } from "./Practice";
 import "./style.css";
 import "./explorer.css";
+import "./coach.css";
 
 type Preferences = {
+  advanced?: boolean;
   light: boolean;
   saved: string[];
   done: string[];
@@ -64,6 +74,14 @@ const usePrefs = create<Preferences>()(
   ),
 );
 const update = usePrefs.setState;
+function toggleBookmark(id: string) {
+  update(({ saved }) => ({
+    saved: saved.includes(id)
+      ? saved.filter((key) => key !== id)
+      : [...saved, id],
+  }));
+}
+
 function Dialog({
   name,
   close,
@@ -111,16 +129,26 @@ function Dialog({
 }
 const Explorer = React.lazy(() => import("./Explorer"));
 const Compare = React.lazy(() => import("./Compare"));
-const nav = [BookOpen, ScanLine, SquareTerminal, Map, ChartNoAxesColumn];
-const labels = ["Learn", "Visualizer", "Practice", "Roadmap", "Progress"];
+const navigation = [
+  { label: "Learn", Icon: BookOpen },
+  { label: "Visualizer", Icon: ScanLine },
+  { label: "Practice", Icon: SquareTerminal },
+  { label: "Roadmap", Icon: Map },
+  { label: "Progress", Icon: ChartNoAxesColumn },
+];
+
 function App() {
   const path = useLocation().pathname.slice(1),
-    id = Object.hasOwn(lessons, path) ? path : "pair";
+    id = Object.hasOwn(lessons, path)
+      ? path
+      : import.meta.env.MODE === "offline"
+        ? "stock"
+        : "pair";
   return <Lesson key={id} id={id} />;
 }
 function Lesson({ id }: { id: string }) {
   const navigate = useNavigate(),
-    { speed, saved, done, light } = usePrefs();
+    { speed, saved, done, light, advanced = false } = usePrefs();
   const carried = useLocation().state as { a: number[]; target: number } | null;
   const [a, setA] = useState(carried?.a ?? defaults(id)),
     [target, setTarget] = useState(
@@ -139,14 +167,43 @@ function Lesson({ id }: { id: string }) {
     [hints, hint] = useState(0),
     [error, fail] = useState("");
   const [size, resize] = useState(36);
-  const steps = useMemo(() => trace(id, a, target), [a, id, target]),
+  const [reader, read] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const qn = problems[id];
+  const chooseExample = (e: Worked) => {
+    apply(e.a, e.t);
+    if (window.innerWidth < 901) read(false);
+    panel.current?.scrollIntoView?.({ block: "start" });
+  };
+  const selected = qn.examples.findIndex(
+    (e) =>
+      JSON.stringify(e.a) === JSON.stringify(a) &&
+      (!needsTarget(id) || e.t === target),
+  );
+  const panelShown = code || reader;
+  const mode = (fast: boolean) => {
+    const other = teach(id, a, target, fast);
+    let next = other.findIndex((step) => step.sourceIndex >= f.sourceIndex);
+    if (f.result !== undefined) next = other.length - 1;
+    else if (next >= 0 && other[next].result !== undefined)
+      next = Math.max(0, next - 1);
+    play(false);
+    seek(Math.max(0, next));
+    update({ advanced: fast });
+  };
+
+  const steps = useMemo(
+      () => teach(id, a, target, advanced),
+      [a, id, target, advanced],
+    ),
     last = steps.length - 1,
     f = steps[pos];
-  const [topic, name, desc, time, space, story, q, idea, mistake, follow] =
+  const [topic, name, , time, space, story, q, idea, mistake, follow] =
     lessons[id];
   const pair = sums.includes(id),
     methods = approaches(id);
-  const ordered = a.every((v, i) => !i || v >= a[i - 1]);
+  const ordered = isNonDecreasing(a);
+  const canCompare = methods.filter((k) => ordered || !sorted(k)).length > 1;
   useEffect(() => {
     record(id, "visit");
     const timer = setInterval(() => {
@@ -174,7 +231,6 @@ function Lesson({ id }: { id: string }) {
     jump(0);
     show("");
   }
-  const active = id;
   const navTo = (key: string, practice = false) => {
     show(practice && id === key ? "Practice" : "");
     navigate("/" + key + (practice ? "?practice" : ""));
@@ -197,12 +253,15 @@ function Lesson({ id }: { id: string }) {
       play(false);
       return;
     }
-    const timer = setTimeout(() => {
-      if (predict) open("Practice");
-      else seek(pos + 1);
-    }, 1900 / speed);
+    const timer = setTimeout(
+      () => {
+        if (predict) open("Practice");
+        else seek(pos + 1);
+      },
+      (advanced ? 1250 : 2800) / speed,
+    );
     return () => clearTimeout(timer);
-  }, [playing, pos, last, speed, predict]);
+  }, [playing, pos, last, speed, predict, advanced]);
   useEffect(() => {
     if (pos === last && !done.includes(id)) {
       record(id, "finish");
@@ -216,6 +275,10 @@ function Lesson({ id }: { id: string }) {
         /INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)
       )
         return;
+      if ((e.target as HTMLElement).closest(".problemDrawer")) {
+        if (e.key === "Escape") read(false);
+        return;
+      }
       if (e.key === "End") {
         e.preventDefault();
         jump(last);
@@ -224,7 +287,10 @@ function Lesson({ id }: { id: string }) {
         e.preventDefault();
         jump(0);
       }
-      if (e.key === "Escape") focus(false);
+      if (e.key === "Escape") {
+        if (full) focus(false);
+        else read(false);
+      }
       if (e.key === "ArrowRight") jump(pos + 1);
       if (e.key === "ArrowLeft") jump(pos - 1);
       if (e.key === " " && (e.target as HTMLElement).tagName !== "BUTTON") {
@@ -275,16 +341,18 @@ function Lesson({ id }: { id: string }) {
             AlgoFlow
           </button>
           <nav>
-            {labels.map((s, i) => {
-              const Icon = nav[i];
+            {navigation.map(({ label, Icon }) => {
+              const current = label === "Visualizer";
               return (
                 <button
-                  key={s}
-                  className={i === 1 ? "current" : ""}
-                  onClick={() => (i === 1 ? window.scrollTo(0, 0) : open(s))}
+                  key={label}
+                  className={current ? "current" : ""}
+                  onClick={() =>
+                    current ? window.scrollTo(0, 0) : open(label)
+                  }
                 >
                   <Icon />
-                  {s}
+                  {label}
                 </button>
               );
             })}
@@ -327,20 +395,25 @@ function Lesson({ id }: { id: string }) {
               <span className="badge">{meta(id).difficulty}</span>
               <button
                 title="Bookmark lesson"
-                onClick={() =>
-                  update({
-                    saved: saved.includes(id)
-                      ? saved.filter((k) => k !== id)
-                      : [...saved, id],
-                  })
-                }
+                onClick={() => toggleBookmark(id)}
               >
                 <Bookmark fill={saved.includes(id) ? "currentColor" : "none"} />
               </button>
             </div>
-            <p>{desc}</p>
+            <p>{qn.summary}</p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 introTools">
+            <button
+              className={"outline readButton " + (reader ? "enabled" : "")}
+              aria-expanded={reader}
+              onClick={() => {
+                play(false);
+                read(!reader);
+              }}
+            >
+              <BookOpen />
+              {reader ? "Close Problem" : "Read Problem"}
+            </button>
             <button className="outline" onClick={() => open("Edit input")}>
               <SlidersHorizontal />
               Edit input
@@ -351,7 +424,12 @@ function Lesson({ id }: { id: string }) {
           </div>
         </div>
         <div
-          className={"workspace " + (!code ? "solo" : "")}
+          ref={panel}
+          className={
+            "workspace " +
+            (!panelShown ? "solo " : "") +
+            (reader ? "reading" : "")
+          }
           style={{ "--size": size + "%" } as React.CSSProperties}
         >
           <div className="panel player">
@@ -367,7 +445,7 @@ function Lesson({ id }: { id: string }) {
                           ? "Sort the input first"
                           : undefined
                       }
-                      className={active === k ? "selected" : ""}
+                      className={id === k ? "selected" : ""}
                       onClick={() => {
                         if (id !== k)
                           navigate("/" + k, { state: { a, target } });
@@ -383,7 +461,7 @@ function Lesson({ id }: { id: string }) {
                 <strong>{topic}</strong>
               )}
               <div className="grow" />
-              {methods.filter((k) => ordered || !sorted(k)).length > 1 && (
+              {canCompare && (
                 <button
                   title="Compare approaches"
                   onClick={() => open("Compare")}
@@ -397,7 +475,15 @@ function Lesson({ id }: { id: string }) {
               >
                 {explain ? <Eye /> : <EyeOff />}
               </button>
-              <button title="Toggle code" onClick={() => setCode(!code)}>
+              <button
+                title="Toggle code"
+                onClick={() => {
+                  if (reader) {
+                    read(false);
+                    setCode(true);
+                  } else setCode(!code);
+                }}
+              >
                 <PanelRight />
               </button>
               <button
@@ -407,40 +493,51 @@ function Lesson({ id }: { id: string }) {
                 {full ? <Minimize /> : <Maximize />}
               </button>
             </div>
-            {id in additions ? (
-              <Lab id={id} f={f} />
-            ) : id in structures ? (
-              <StructureBoard id={id} f={f} />
-            ) : (
-              <Board id={id} f={f} target={target} />
-            )}
-            {explain && (
-              <div className="explain" aria-live="polite">
-                <Lightbulb />
-                <div>
-                  <strong>{f.title}</strong>
-                  <p>{f.why}</p>
-                  {id === "pair" && [8, 9].includes(f.line) && (
-                    <small>
-                      Eliminated ·{" "}
-                      {a
-                        .slice(f.left, f.right + 1)
-                        .map((_, j) => j + f.left)
-                        .filter((j) => j !== (f.line === 8 ? f.left : f.right))
-                        .map(
-                          (j) =>
-                            "(" +
-                            a[f.line === 8 ? f.left : f.right] +
-                            ", " +
-                            a[j] +
-                            ")",
-                        )
-                        .join(" ")}
-                    </small>
-                  )}
-                </div>
+            <div className="learningTools">
+              <div
+                className="modes"
+                role="group"
+                aria-label="Visualization detail"
+              >
+                {["Beginner", "Advanced"].map((v, i) => (
+                  <button
+                    key={v}
+                    aria-pressed={advanced === !!i}
+                    onClick={() => {
+                      if (advanced !== !!i) mode(!!i);
+                    }}
+                  >
+                    {v}
+                  </button>
+                ))}
               </div>
-            )}
+              <select
+                aria-label="Load worked example"
+                value={selected}
+                onChange={(e) => {
+                  if (+e.target.value >= 0)
+                    chooseExample(qn.examples[+e.target.value]);
+                }}
+              >
+                <option disabled value={-1}>
+                  Examples
+                </option>
+                {qn.examples.map((_, i) => (
+                  <option key={i} value={i}>
+                    Example {i + 1}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <TeachingCanvas id={id} f={f} advanced={advanced} explain={explain}>
+              {id in additions ? (
+                <Lab id={id} f={f} />
+              ) : id in structures ? (
+                <StructureBoard id={id} f={f} />
+              ) : (
+                <Board id={id} f={f} target={target} />
+              )}
+            </TeachingCanvas>
             <div className="controls">
               <div className="timeline">
                 <span>
@@ -512,10 +609,29 @@ function Lesson({ id }: { id: string }) {
               </div>
             </div>
           </div>
-          {code && !full && (
+          {panelShown && !full && (
             <>
               <div
                 className="resize"
+                role="separator"
+                aria-label="Resize side panel"
+                aria-orientation="vertical"
+                tabIndex={0}
+                aria-valuemin={28}
+                aria-valuemax={50}
+                aria-valuenow={Math.round(size)}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    resize(
+                      Math.min(
+                        50,
+                        Math.max(28, size + (e.key === "ArrowLeft" ? 2 : -2)),
+                      ),
+                    );
+                  }
+                }}
                 onPointerDown={(e) =>
                   e.currentTarget.setPointerCapture(e.pointerId)
                 }
@@ -532,7 +648,33 @@ function Lesson({ id }: { id: string }) {
                   }
                 }}
               />
-              <Code f={f} id={id} />
+              {reader ? (
+                <aside
+                  aria-label="Problem statement"
+                  className="panel problemDrawer"
+                >
+                  <div className="bar">
+                    <BookOpen className="mint" />
+                    <strong>Problem</strong>
+                    <button
+                      className="ml-auto"
+                      onClick={() => {
+                        read(false);
+                        setCode(true);
+                      }}
+                    >
+                      <CodeXml />
+                      Code
+                    </button>
+                    <button title="Close problem" onClick={() => read(false)}>
+                      <X />
+                    </button>
+                  </div>
+                  <ProblemReader id={id} load={chooseExample} />
+                </aside>
+              ) : (
+                <Code f={f} id={id} />
+              )}
             </>
           )}
         </div>
@@ -545,6 +687,11 @@ function Lesson({ id }: { id: string }) {
                 Table2,
                 ChartNoAxesColumn,
                 GraduationCap,
+                Eye,
+                EyeOff,
+                SkipForward,
+                Columns2,
+                CodeXml,
                 Layers,
                 ScanLine,
                 CodeXml,
@@ -586,7 +733,7 @@ function Lesson({ id }: { id: string }) {
                     costs O(n). The map can scan the original order directly.
                   </p>
                 )}
-                {methods.filter((k) => ordered || !sorted(k)).length > 1 && (
+                {canCompare && (
                   <button
                     className="outline mt-3"
                     onClick={() => open("Compare")}
@@ -606,7 +753,8 @@ function Lesson({ id }: { id: string }) {
               <pre>{lessons[id][10]}</pre>
             ) : tab === 8 ? (
               <>
-                <p>{mistake}</p>
+                <p>{qn.edge}</p>
+                <p>{qn.mistake}</p>
                 <button
                   className="outline"
                   onClick={() => {
@@ -619,7 +767,10 @@ function Lesson({ id }: { id: string }) {
               </>
             ) : tab === 9 ? (
               <>
-                <h2>{follow}</h2>
+                <h2>{qn.questions[0]}</h2>
+                {qn.questions.slice(1).map((x) => (
+                  <p key={x}>{x}</p>
+                ))}
                 <p>
                   State your assumptions. Explain why your choice is safe and
                   give the time and space bounds. Test a boundary input before
@@ -637,35 +788,7 @@ function Lesson({ id }: { id: string }) {
                 </button>
               </>
             ) : tab === 0 ? (
-              <>
-                <h2>{name}</h2>
-                <p>
-                  {desc} {story}
-                </p>
-                <p>
-                  {label(id)}.{" "}
-                  {word(id) ? "The code receives character codes. " : ""}{" "}
-                  {pair || id === "hash"
-                    ? "Return zero-based indices or an empty array if no pair exists."
-                    : ""}
-                </p>
-                {[a, sample(id, true)].map((arr, i) => {
-                  const t =
-                    id === "window"
-                      ? Math.min(target, arr.length)
-                      : i
-                        ? 4
-                        : target;
-                  return (
-                    <p key={i}>
-                      <code>
-                        {word(id) ? showInput(id, arr) : example(id, arr, t)} →{" "}
-                        {trace(id, arr, t).at(-1)?.result}
-                      </code>
-                    </p>
-                  );
-                })}
-              </>
+              <ProblemReader id={id} load={chooseExample} />
             ) : tab === 1 ? (
               <>
                 <h2>Build intuition</h2>
@@ -833,13 +956,7 @@ function Lesson({ id }: { id: string }) {
                   go={navTo}
                   saved={saved}
                   done={done}
-                  save={(k) =>
-                    update({
-                      saved: saved.includes(k)
-                        ? saved.filter((x) => x !== k)
-                        : [...saved, k],
-                    })
-                  }
+                  save={toggleBookmark}
                 />
               )}
             </React.Suspense>

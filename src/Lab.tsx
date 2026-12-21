@@ -169,8 +169,10 @@ function Network({ f, id }: Props) {
             r="19"
             strokeWidth="2"
             stroke={
-              f.active?.includes(i)
-                ? "var(--mint)"
+              (id === "trie" ? f.vars.p === i : f.active?.includes(i))
+                ? id === "trie" || i === f.active?.[1]
+                  ? "var(--purple)"
+                  : "var(--blue)"
                 : rows.ends?.includes(i)
                   ? "var(--yellow)"
                   : "var(--soft)"
@@ -232,13 +234,20 @@ export function Lab({ f, id }: Props) {
               <motion.div
                 layout={!reduce && sort}
                 className={
-                  f.active?.[0] === i
-                    ? "blue"
-                    : f.active?.includes(i)
-                      ? "purple"
-                      : ""
+                  f.result !== undefined
+                    ? ""
+                    : f.active?.[0] === i
+                      ? "blue"
+                      : f.active?.includes(i)
+                        ? "purple"
+                        : ""
                 }
               >
+                {f.result === undefined && (
+                  <span aria-hidden className="contextArrow">
+                    {f.active?.includes(i) ? "↓" : " "}
+                  </span>
+                )}
                 {sort && (
                   <motion.i
                     animate={{
@@ -277,7 +286,16 @@ export function Lab({ f, id }: Props) {
       {id === "matrix" && (
         <div className="matrix">
           {rows.grid?.map((x, i) => (
-            <b key={i} className={f.active?.includes(i) ? "blue" : ""}>
+            <b
+              key={i}
+              className={
+                f.active?.includes(i)
+                  ? f.active[0] === i
+                    ? "blue"
+                    : "purple"
+                  : ""
+              }
+            >
               {x}
             </b>
           ))}
@@ -300,7 +318,13 @@ export function Lab({ f, id }: Props) {
                           : ""
                     }
                   >
-                    {v}
+                    {id === "bits" && <small>{7 - i}</small>}
+                    {id === "merge" &&
+                      i === 0 &&
+                      ["left", "right"].includes(k) &&
+                      f.vars.k !== undefined &&
+                      f.title !== "Extend the merge" && <small>↓</small>}
+                    {v === Infinity ? "∞" : v}
                   </b>
                 ))
               : "∅"}

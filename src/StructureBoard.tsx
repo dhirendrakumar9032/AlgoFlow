@@ -1,4 +1,3 @@
-import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { Frame } from "./engine";
 export function StructureBoard({ id, f }: { id: string; f: Frame }) {
@@ -33,7 +32,7 @@ export function StructureBoard({ id, f }: { id: string; f: Frame }) {
                 fill="var(--sub)"
                 stroke={
                   i === f.left
-                    ? "var(--mint)"
+                    ? "var(--blue)"
                     : f.extra?.includes(i)
                       ? "var(--purple)"
                       : "var(--soft)"
@@ -60,7 +59,7 @@ export function StructureBoard({ id, f }: { id: string; f: Frame }) {
       )}
       <small>
         {dp
-          ? "Best sum by prefix length (starting at 0)"
+          ? "Best total by prefix · blue = two back, purple = skip, green = result"
           : lifo
             ? "Stack · top on the right"
             : "Queue · front on the left"}
@@ -72,7 +71,19 @@ export function StructureBoard({ id, f }: { id: string; f: Frame }) {
                 key={i}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className={i === f.left + 1 ? "green" : ""}
+                className={
+                  f.left < 0
+                    ? i === f.a.length
+                      ? "green"
+                      : ""
+                    : i === f.left + 1
+                      ? "green"
+                      : i === f.left
+                        ? "purple"
+                        : i === f.left - 1
+                          ? "blue"
+                          : ""
+                }
               >
                 {v}
               </motion.b>

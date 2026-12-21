@@ -3,8 +3,7 @@ export const structures: Record<string, string[]> = {};
 for (const id of ["stack", "queue", "dfs", "bfs"]) {
   const tree = id.length === 3,
     lifo = id === "stack" || id === "dfs";
-  const verb = lifo ? "pop" : "shift",
-    order = lifo ? "last" : "first";
+  const verb = lifo ? "pop" : "shift";
   structures[id] = [
     tree ? "Trees" : lifo ? "Stack" : "Queue",
     tree

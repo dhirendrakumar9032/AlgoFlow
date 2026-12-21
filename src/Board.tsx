@@ -21,7 +21,7 @@ export function Board({
   const names = binary
     ? ["low", "high"]
     : id === "hash"
-      ? ["i", "j"]
+      ? ["key", "pair"]
       : ["left", "right"];
   const sum = f.a[f.left] + f.a[f.right];
   return (
@@ -29,19 +29,26 @@ export function Board({
       <div className="array" style={{ width: "min(100%, " + n * 86 + "px)" }}>
         {[f.left, f.right].map(
           (p, j) =>
-            p >= 0 && (
+            p >= 0 &&
+            (j === 0 || f.left !== f.right) && (
               <motion.div
                 key={j}
-                className={"pointer " + (j ? "purple" : "blue")}
+                className={
+                  "pointer " +
+                  (j ? "purple" : "blue") +
+                  (j === 1 && p - f.left === 1 ? " adjacent" : "")
+                }
                 initial={false}
                 animate={{ left: ((p + 0.5) * 100) / n + "%" }}
                 transition={tween}
               >
                 <span>
-                  {binary && f.left === f.right
+                  {f.left === f.right
                     ? j
                       ? ""
-                      : "low/high"
+                      : binary
+                        ? "low/high"
+                        : "both"
                     : names[j]}
                 </span>
                 {(!binary || j === 0 || f.left !== f.right) && (
@@ -61,9 +68,9 @@ export function Board({
             transition={tween}
           />
         )}
-        {f.a.map((v, i) => {
+        {f.a.map((_, i) => {
           const inactive =
-            (id === "pair" || binary || id === "reverse") &&
+            (id === "pair" || binary || (id === "reverse" && !f.success)) &&
             (i < f.left || i > f.right);
           return (
             <div key={i} className={"slot " + (inactive ? "dim" : "")}>
@@ -76,7 +83,7 @@ export function Board({
         })}
         {f.a.map((v, i) => {
           const inactive =
-            (id === "pair" || binary || id === "reverse") &&
+            (id === "pair" || binary || (id === "reverse" && !f.success)) &&
             (i < f.left || i > f.right);
           const color =
             (f.success &&

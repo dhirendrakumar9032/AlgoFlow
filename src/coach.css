@@ -1,0 +1,642 @@
+/* Shared classroom canvas */
+.intro > div:first-child {
+  min-width: 0;
+  flex: 1 1 520px;
+}
+.intro p {
+  max-width: 86ch;
+}
+.intro h1 {
+  overflow-wrap: anywhere;
+}
+.introTools {
+  flex-wrap: wrap;
+}
+.outline.readButton {
+  color: var(--mint);
+  border-color: color-mix(in srgb, var(--mint) 32%, var(--line));
+}
+.learningTools,
+.modes,
+.lessonHead,
+.metrics,
+.roleKeys,
+.logic,
+.verdict,
+.prices,
+.daily {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.learningTools {
+  justify-content: space-between;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.learningTools select {
+  min-width: 112px;
+}
+.modes {
+  gap: 3px;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 3px;
+}
+.modes button {
+  padding: 6px 13px;
+  font-size: 13px;
+}
+.modes button[aria-pressed="true"] {
+  background: var(--sub);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.teach {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-width: 0;
+  flex: 1;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  background:
+    radial-gradient(var(--dots) 0.95px, transparent 1px) center/17px 17px,
+    var(--canvas);
+  padding: 16px clamp(8px, 1.35vw, 23px);
+  gap: 11px;
+}
+.lessonHead {
+  font-size: 16px;
+  letter-spacing: -0.2px;
+  min-height: 22px;
+}
+.lessonHead svg {
+  color: var(--green);
+}
+.teach .metrics {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 10px;
+  min-width: 0;
+  flex: 1 1 104px;
+  max-width: 100%;
+}
+.metric span,
+.equation > span {
+  color: var(--muted);
+  font:
+    500 12px/1.4 Inter,
+    -apple-system,
+    sans-serif;
+}
+.metric strong {
+  font: 600 15px/1.35 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.metric small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+@keyframes signal {
+  from {
+    transform: translateY(-3px);
+    color: var(--mint);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes solve {
+  from {
+    opacity: 0.6;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .changed {
+    animation: signal 0.55s ease-out;
+  }
+  .logic {
+    animation: solve 0.25s ease-out;
+  }
+}
+.teach .roleKeys {
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 26px;
+}
+.roleKeys span {
+  font: 600 13px/1.5 var(--mono);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 9%, var(--canvas));
+}
+.prices {
+  position: relative;
+  justify-content: center;
+  width: min(100%, 760px);
+  margin: 89px auto 15px;
+  gap: 0;
+  flex: 0 0 auto;
+}
+.prices > div:not(.markerLayer) {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding: 0 min(0.7cqw, 6px);
+  align-items: stretch;
+  font-family: var(--mono);
+}
+.prices b {
+  background: var(--sub);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  height: clamp(38px, 9cqw, 68px);
+  font-size: clamp(14px, 3.6cqw, 27px);
+  transition: background 0.25s;
+}
+.prices small {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.prices :is(.blue, .purple) b {
+  border: 2px solid currentColor;
+  background: color-mix(in srgb, currentColor 14%, var(--canvas));
+}
+.markerLayer {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 0;
+  width: 100%;
+  height: 72px;
+  pointer-events: none;
+}
+
+.markerLayer .tag {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.markerLayer .tag {
+  top: 0;
+  width: 128px;
+  border-radius: 7px;
+  background: color-mix(in srgb, currentColor 14%, var(--canvas));
+  padding: 5px 2px;
+  text-align: center;
+  font: 600 13px/17px var(--mono);
+}
+.markerLayer .tip {
+  bottom: 0;
+  height: 25px;
+}
+.markerLayer svg {
+  position: absolute;
+  bottom: 0;
+  height: 42px;
+  width: 100%;
+  overflow: visible;
+}
+.markerLayer.under .tag {
+  top: auto;
+  bottom: 0;
+}
+.markerLayer.under .tip {
+  bottom: auto;
+  top: 0;
+}
+.teach > .board {
+  background: none;
+  min-height: 190px;
+  padding: 70px 3% 36px;
+  flex: 1;
+}
+.teach > .board:is(.lab, .structure) {
+  padding: 6px 0;
+  min-height: 135px;
+}
+.teach > .board .formula {
+  display: none;
+}
+.teach .lab > code {
+  max-height: 90px;
+}
+.teach .lab .blocks {
+  margin: 4px auto;
+}
+.teach .board:not(.lab) .array {
+  width: 100%;
+}
+.teach .logic {
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.equation {
+  flex: 1 1 195px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 9px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  justify-content: center;
+}
+.equation code {
+  line-height: 1.5;
+  font: 500 clamp(13px, 2.3cqw, 16px) / 1.55 var(--mono);
+  white-space: pre-wrap;
+}
+.equation b {
+  color: var(--mint);
+}
+.verdict {
+  min-height: 70px;
+  gap: 10px;
+  border-radius: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--mint) 7%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--mint) 20%, var(--surface));
+  line-height: 1.55;
+}
+.verdict svg {
+  color: var(--mint);
+  margin-top: 2px;
+}
+.discarded {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.teach.compact {
+  gap: 8px;
+}
+.compact .metric {
+  flex: 0 1 auto;
+  max-width: 100%;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+}
+.compact .metric strong {
+  font-size: 13px;
+}
+.compact .verdict {
+  min-height: 0;
+  padding: 8px 10px;
+}
+.teach.compact .equation {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+.full .teach .board {
+  flex: 0 1 auto;
+}
+.full .teach {
+  gap: 18px;
+}
+.workspace .code pre {
+  min-height: 250px;
+  max-height: 460px;
+  flex: 1 0 0;
+}
+.workspace .code {
+  max-height: 860px;
+}
+.workspace .code .vars {
+  max-height: 168px;
+  overflow: auto;
+}
+.workspace .code .vars:has(> div:nth-child(5)) {
+  padding-bottom: 10px;
+}
+.workspace .code .vars div {
+  padding: 7px 10px;
+}
+.problemDrawer {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  min-height: 500px;
+  max-height: 84dvh;
+}
+.problemDrawer .reader {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px 18px;
+}
+.reader {
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  max-width: 82ch;
+}
+.reader h2,
+.reader h3 {
+  color: var(--text);
+}
+.reader h3 {
+  margin: 18px 0 5px;
+}
+.reader p,
+.reader li {
+  font-size: 14px;
+  color: var(--muted);
+}
+.reader ul,
+.reader ol {
+  list-style: disc;
+  padding-left: 20px;
+}
+.reader ol {
+  list-style: decimal;
+  margin: 8px 0 14px;
+}
+.reader li + li {
+  margin-top: 4px;
+}
+.reader li::marker {
+  color: var(--mint);
+}
+.reader details {
+  padding: 10px 0;
+}
+.reader summary {
+  white-space: normal;
+}
+.worked {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--canvas);
+}
+.worked h3 {
+  margin: 0 0 8px;
+}
+.worked > small {
+  display: block;
+  font-size: 12px;
+  color: var(--soft);
+  margin-top: 9px;
+}
+.worked code {
+  display: block;
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+.worked button {
+  font-size: 13px;
+  width: auto;
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+  min-height: 36px;
+}
+.daily {
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.daily span {
+  border-radius: 6px;
+  padding: 5px 8px;
+  display: grid;
+  justify-items: center;
+  background: var(--sub);
+  font-size: 11px;
+  color: var(--muted);
+}
+.daily b {
+  font-size: 14px;
+  color: var(--text);
+}
+.resize:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: -6px;
+}
+.comparison .teach {
+  padding: 10px;
+  gap: 8px;
+}
+.comparison .teach .board {
+  min-height: 140px;
+}
+.comparison .teach .lab {
+  padding: 8px 0;
+}
+.comparison .lessonHead {
+  font-size: 14px;
+}
+.comparison .teach .verdict {
+  font-size: 12px;
+}
+@container (max-width:490px) {
+  .metric {
+    flex-basis: calc(50% - 5px);
+    padding: 6px 8px;
+  }
+  .metric strong,
+  .roleKeys span {
+    font-size: 12px;
+  }
+  .metric span,
+  .metric small {
+    font-size: 11px;
+  }
+  .prices b {
+    border-radius: 6px;
+  }
+  .prices > div:not(.markerLayer) {
+    padding: 0 0.45cqw;
+  }
+  .equation {
+    padding: 7px 8px;
+    flex: 1 1 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .verdict {
+    font-size: 13px;
+  }
+  .teach .board .pointer span {
+    font-size: 10px;
+    padding: 2px 3px;
+  }
+  .teach .board .cell > div {
+    font-size: clamp(10px, 3.4cqw, 16px);
+  }
+  .teach .board .slot small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 900px) {
+  .reading .problemDrawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(95vw, 490px);
+    z-index: 30;
+    height: 100dvh;
+    max-height: none;
+    box-shadow: -30px 0 60px #0005;
+    border-radius: 13px 0 0 13px;
+  }
+  .workspace .code pre {
+    flex: 1 0 auto;
+  }
+  .workspace .code {
+    max-height: none;
+  }
+  .intro > div:first-child {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 580px) {
+  .learningTools {
+    padding: 8px;
+    gap: 5px;
+  }
+  .modes button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .learningTools select {
+    min-width: 0;
+    font-size: 12px;
+    padding: 6px;
+  }
+  .introTools .outline {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .intro h1 {
+    font-size: 23px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  .reader {
+    padding: 0;
+  }
+  .teach {
+    gap: 9px;
+  }
+  .methods {
+    max-width: 100%;
+  }
+}
+.teach .board .pointer span {
+  white-space: nowrap;
+}
+.teach .board .pointer.adjacent span {
+  transform: translateX(25%);
+}
+.teach .board .pointer.blue:has(+ .adjacent) span {
+  transform: translateX(-20%);
+}
+.teach .board .array {
+  max-width: 94%;
+}
+.teach .lab .blocks .contextArrow {
+  height: 18px;
+  font-size: 20px;
+  line-height: 18px;
+}
+.teach[data-lesson="bits"] .rowData b {
+  display: grid;
+  grid-template-rows: auto auto;
+}
+.teach[data-lesson="bits"] .rowData b small {
+  font-size: 10px;
+}
+.teach .board .array:has(.pointer.adjacent) .pointer span {
+  font-size: 12px;
+  padding-inline: 4px;
+}
+.teach .lab .rowData b {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.teach[data-lesson^="stock"] .logic {
+  min-height: 65px;
+}
+.teach[data-lesson^="stock"] .metrics {
+  min-height: 59px;
+}
+.teach[data-lesson^="stock"] .verdict {
+  min-height: 77px;
+}
+.teach .equation code {
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width:440px) {
+  .teach .board .array:has(.pointer.adjacent) .pointer span {
+    font-size: 10px;
+    padding-inline: 2px;
+  }
+  .teach .board .pointer.adjacent span {
+    transform: translateX(32%);
+  }
+  .teach .board .pointer.blue:has(+ .adjacent) span {
+    transform: translateX(-32%);
+  }
+  .teach .board .array {
+    max-width: 92%;
+  }
+  .logic {
+    gap: 5px;
+  }
+  .metric strong {
+    font-size: 12px;
+  }
+  .teach .board .array .slot small {
+    font-size: 9px;
+    line-height: 1.2;
+  }
+  .teach .board .array .cell > div {
+    border-width: 1px;
+  }
+  .teach .board .array .cell {
+    padding-inline: 0.35%;
+  }
+}
+
+@container (max-width:308px) {
+  .prices .tag {
+    font-size: 11px;
+  }
+}
